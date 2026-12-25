@@ -157,8 +157,6 @@ class PushHostHandlers: NSObject, PUPushHostApi {
     func onNewToken(_ deviceToken: Data) {
         self.deviceToken = deviceToken
         let deviceTokenString = convertTokenToString(deviceToken: deviceToken)
-        // TODO: replace this with log levels, verbose logging:
-        print("APNs Device Token: \(deviceTokenString)")
         if isOnNewTokenListened {
             pushFlutterApi.onNewTokenToken(deviceTokenString) { _ in
             }
